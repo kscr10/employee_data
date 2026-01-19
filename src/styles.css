@@ -1,1 +1,9 @@
-/* You can add global styles to this file, and also import other style files */
+/* Bootstrap first */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Your overrides */
+body {
+  background-color: #b3b8c0;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}

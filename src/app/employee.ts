@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 export interface Employee {
   id: number;
@@ -15,10 +15,15 @@ export interface Employee {
 export class EmployeeService {
 
   private jsonUrl = 'employees.json';
-
+ private employeesSubject = new BehaviorSubject<Employee[]>([]);
   constructor(private http: HttpClient) {}
 
   getEmployees(): Observable<Employee[]> {
     return this.http.get<Employee[]>(this.jsonUrl);
+  }
+
+  addEmployee(employee: Employee): void {
+    const current = this.employeesSubject.value;
+    this.employeesSubject.next([...current, employee]);
   }
 }

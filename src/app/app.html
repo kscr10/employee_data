@@ -1,21 +1,69 @@
-<h2>Employee List</h2>
+<div class="container mt-4">
 
-<table>
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Name</th>
-      <th>Department</th>
-      <th>Email</th>
-    </tr>
-  </thead>
+  <!-- 🔹 Employee Registration -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h4 class="mb-3">Employee Registration</h4>
 
-  <tbody>
-    <tr *ngFor="let emp of employees">
-      <td>{{ emp.id }}</td>
-      <td>{{ emp.name }}</td>
-      <td>{{ emp.department }}</td>
-      <td>{{ emp.email }}</td>
-    </tr>
-  </tbody>
-</table>
+      <div class="row mb-3">
+        <div class="col">
+          <input class="form-control"
+                 placeholder="Name"
+                 [(ngModel)]="newEmployee.name">
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col">
+          <input class="form-control"
+                 placeholder="Department"
+                 [(ngModel)]="newEmployee.department">
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col">
+          <input class="form-control"
+                 placeholder="Email"
+                 [(ngModel)]="newEmployee.email">
+        </div>
+      </div>
+
+      <button class="btn btn-primary" (click)="registerEmployee()">
+        Register Employee
+      </button>
+    </div>
+  </div>
+
+  <!-- 🔹 Existing Employee Table -->
+  <div class="row mb-3">
+    <div class="col">
+      <h2 class="text-center">Employee List</h2>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col">
+      <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Email</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let emp of employees">
+            <td>{{ emp.id }}</td>
+            <td>{{ emp.name }}</td>
+            <td>{{ emp.department }}</td>
+            <td>{{ emp.email }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
